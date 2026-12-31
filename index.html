@@ -344,7 +344,7 @@ var detailExportFields=[
 var detailExportDefaults=["code","description","rack","position","level","quantity","date","time","user","notes"];
 var detailExportStorage="oleolabRackDetailCsvColumnsV1",detailExportBusy=false;
 function detailSelection(){
- return $("#inventoryDetailColumns input:checked").map(function(el){return el.value})
+ return Array.from(document.querySelectorAll("#inventoryDetailColumns input:checked")).map(function(el){return el.value})
 }
 function savedDetailSelection(){
  try{
@@ -357,7 +357,7 @@ function savedDetailSelection(){
  return detailExportDefaults.slice()
 }
 function setDetailSelection(keys){
- $("#inventoryDetailColumns input").forEach(function(el){el.checked=keys.indexOf(el.value)!==-1});
+ document.querySelectorAll("#inventoryDetailColumns input").forEach(function(el){el.checked=keys.indexOf(el.value)!==-1});
  updateDetailSelection(false)
 }
 function updateDetailSelection(persist){

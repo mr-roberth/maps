@@ -1,4 +1,4 @@
-const CACHE = "oleolab-racks-v35-inventory-detail-csv";
+const CACHE = "oleolab-racks-v36-inventory-detail-fix";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
