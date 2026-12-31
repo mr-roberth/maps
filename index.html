@@ -36,6 +36,10 @@ dialog{border:0;padding:0;background:transparent;max-width:none;width:100%;heigh
 .delete-mini{border:0;background:#fff0f0;color:var(--danger);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:900;white-space:nowrap}.delete-mini:disabled{opacity:.5}.delete-summary{background:#f7f9f8;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:4px}.delete-summary strong{font-size:18px}.danger{background:var(--danger)!important;color:#fff!important}
 .manage-toolbar{display:grid;gap:10px}.manage-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}.manage-list{display:grid;gap:8px}.manage-row{display:grid;grid-template-columns:30px 54px 1fr;gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px}.manage-row input[type="checkbox"]{width:22px;height:22px;margin-top:4px;accent-color:var(--g)}.manage-row .meta{font-size:11px;color:var(--muted);line-height:1.45}.manage-row .qty{font-weight:900;color:var(--g)}.manage-count{font-size:12px;font-weight:900;color:var(--g)}.manage-sticky{position:sticky;top:68px;z-index:10;background:var(--bg);padding-bottom:8px}
 .recovery-card{margin:10px 0}.recovery-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.recovery-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.recovery-list{display:grid;gap:7px;margin-top:10px;max-height:280px;overflow:auto}.recovery-item{border:1px solid var(--line);border-radius:12px;padding:9px;background:#fff}.recovery-item strong{color:var(--g)}.recovery-item .err{color:var(--danger);font-size:10px;margin-top:4px;word-break:break-word}.pending-pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#fff4d6;color:#805b00;font-size:10px;font-weight:900}
+ .inventory-export-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.inventory-export-actions .btn{min-width:0}
+ .export-columns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.export-columns label{display:flex;align-items:center;gap:9px;margin:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:#f7faf8;color:var(--ink);font-size:13px;line-height:1.3}.export-columns input[type="checkbox"]{width:20px;height:20px;flex:0 0 20px;margin:0;padding:0;accent-color:var(--g)}
+ .export-options{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.export-options .btn{padding:9px 12px;font-size:12px}.export-options .muted{margin-left:auto}.export-status{min-height:18px;margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
+ @media(max-width:370px){.inventory-export-actions,.export-columns{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -64,7 +68,7 @@ dialog{border:0;padding:0;background:transparent;max-width:none;width:100%;heigh
   <div class="card"><div class="card-head"><div><p class="eyebrow">RECIENTES</p><h2>Últimos 12 registros</h2></div><button id="sync" class="btn secondary">Sincronizar</button></div><div id="recent" class="list"><div class="empty">Sin registros.</div></div></div>
 </section>
 <section id="search" class="view"><div class="heading"><div><p class="eyebrow">LOCALIZADOR</p><h1>¿Dónde está?</h1></div></div><div class="card"><div class="searchbox"><input id="searchInput" type="search" placeholder="Código o descripción"><button id="searchBtn" class="btn primary">Buscar</button></div></div><div id="searchResults" class="results"><div class="empty">Busca un material para ver todas sus ubicaciones.</div></div></section>
-<section id="racks" class="view"><div class="heading"><div><p class="eyebrow">MAPA MAESTRO</p><h1>Racks A–Z</h1></div></div><div class="card"><div class="rack-layout-toolbar"><button id="layoutEdit" type="button" class="btn secondary">Editar acomodo</button><button id="layoutSave" type="button" class="btn primary hidden">Guardar mapa</button><button id="layoutReset" type="button" class="btn secondary hidden">Restablecer A–Z</button><button id="layoutCancel" type="button" class="btn secondary hidden">Cancelar</button><span id="layoutStatus" class="layout-save-note">Acomodo compartido entre dispositivos</span></div><p class="muted">El acomodo visual no cambia inventario, posiciones, niveles ni configuraciones de los racks.</p></div><div class="rack-layout-scroll"><div id="overview" class="overview"></div></div></section><section id="inventory" class="view"><div class="heading"><div><p class="eyebrow">CONTEO FÍSICO</p><h1>Inventario total</h1></div><span id="inventoryTotal" class="badge ok">0 pzas</span></div><div class="card"><div class="searchbox"><input id="inventorySearch" type="search" placeholder="Filtrar código o descripción"><button id="downloadInventory" type="button" class="btn primary">Descargar CSV</button></div><p class="muted">La vista muestra el conteo de MAPEO por ubicación. El CSV incluye inventario inicial, entradas, salidas y total por CME.</p><small id="inventorySyncLabel" class="muted">Sincronizando…</small></div><div id="inventoryResults" class="results"><div class="empty">Cargando inventario total…</div></div></section>
+<section id="racks" class="view"><div class="heading"><div><p class="eyebrow">MAPA MAESTRO</p><h1>Racks A–Z</h1></div></div><div class="card"><div class="rack-layout-toolbar"><button id="layoutEdit" type="button" class="btn secondary">Editar acomodo</button><button id="layoutSave" type="button" class="btn primary hidden">Guardar mapa</button><button id="layoutReset" type="button" class="btn secondary hidden">Restablecer A–Z</button><button id="layoutCancel" type="button" class="btn secondary hidden">Cancelar</button><span id="layoutStatus" class="layout-save-note">Acomodo compartido entre dispositivos</span></div><p class="muted">El acomodo visual no cambia inventario, posiciones, niveles ni configuraciones de los racks.</p></div><div class="rack-layout-scroll"><div id="overview" class="overview"></div></div></section><section id="inventory" class="view"><div class="heading"><div><p class="eyebrow">CONTEO FÍSICO</p><h1>Inventario total</h1></div><span id="inventoryTotal" class="badge ok">0 pzas</span></div><div class="card"><div class="searchbox"><input id="inventorySearch" type="search" placeholder="Filtrar código o descripción"></div><div class="inventory-export-actions"><button id="downloadInventory" type="button" class="btn primary">Descargar CSV</button><button id="downloadInventoryDetail" type="button" class="btn secondary">CSV detallado</button></div><p class="muted">CSV: inventario inicial, entradas, salidas y total por CME. CSV detallado: una fila por captura activa, con ubicación y fecha/hora de registro.</p><small id="inventorySyncLabel" class="muted">Sincronizando…</small></div><div id="inventoryResults" class="results"><div class="empty">Cargando inventario total…</div></div></section>
 <section id="manage" class="view">
   <div class="heading"><div><p class="eyebrow">GESTIÓN</p><h1>Registros activos</h1></div><span id="manageCount" class="badge ok">0 activos</span></div>
   <div class="manage-sticky">
@@ -111,6 +115,16 @@ dialog{border:0;padding:0;background:transparent;max-width:none;width:100%;heigh
 </section>
 </main>
 <nav class="bottom"><button class="nav active" data-view="capture"><span>⌖</span><small>Capturar</small></button><button class="nav" data-view="search"><span>⌕</span><small>Buscar</small></button><button class="nav" data-view="racks"><span>▦</span><small>Racks</small></button><button class="nav" data-view="inventory"><span>∑</span><small>Inventario</small></button><button class="nav" data-view="manage"><span>☑</span><small>Gestionar</small></button><button class="nav" data-view="movements" aria-label="Movimientos"><span>⇅</span><small>Entr./Sal.</small></button></nav>
+
+<dialog id="inventoryDetailDialog" aria-labelledby="inventoryDetailTitle"><form method="dialog" class="sheet" id="inventoryDetailForm">
+  <div class="dialog-head"><div><h2 id="inventoryDetailTitle" style="margin:0">Descargar inventario detallado</h2><p class="muted">Una fila por captura activa de todos los racks. No agrupa registros ni incluye entradas y salidas.</p></div><button type="button" id="inventoryDetailClose" class="icon" aria-label="Cerrar">×</button></div>
+  <p class="muted" style="margin:0 0 10px">Selecciona las columnas que deseas incluir. Tu selección se guarda en este navegador.</p>
+  <div class="export-options"><button type="button" id="inventoryDetailAll" class="btn secondary">Todas</button><button type="button" id="inventoryDetailDefault" class="btn secondary">Restablecer</button><span id="inventoryDetailCount" class="muted" aria-live="polite"></span></div>
+  <div class="export-columns" id="inventoryDetailColumns"></div>
+  <p class="muted">Fecha: DD/MM/AAAA · Hora: HH:mm (24 h), según el registro en Sheets. Si hubo sincronización offline, corresponde a la hora en que se guardó en Sheets.</p>
+  <p id="inventoryDetailStatus" class="export-status" role="status"></p>
+  <div class="dialog-actions"><button type="button" id="inventoryDetailCancel" class="btn secondary">Cancelar</button><button type="submit" id="inventoryDetailExport" class="btn primary">Descargar CSV</button></div>
+</form></dialog>
 
 <dialog id="rackDialog"><form method="dialog" class="sheet" id="rackForm"><div class="dialog-head"><div><p class="eyebrow">CONFIGURACIÓN FÍSICA</p><h2 id="rackDialogTitle">Rack A</h2></div><button value="cancel" class="icon">×</button></div><p class="muted">Registra lo que observes; puedes corregirlo después.</p><div class="grid2"><label>Posiciones<input id="rackPositions" type="number" min="1" max="500" inputmode="numeric" value="6"></label><label>Niveles<input id="rackLevels" type="number" min="1" max="30" inputmode="numeric" value="3"></label></div><label>Notas<textarea id="rackNotes" rows="3" placeholder="Ej. nivel 4 solo de P1 a P4…"></textarea></label><div class="dialog-actions"><button value="cancel" class="btn secondary">Cancelar</button><button id="rackSave" type="button" class="btn primary">Guardar rack</button></div></form></dialog>
 
@@ -312,6 +326,122 @@ function downloadInventoryCsv(){
    toast("Inventario total descargado")
  }).catch(function(e){toast(e.message||"No se pudo descargar")}).finally(function(){b.disabled=false;b.textContent="Descargar CSV"})
 }
+// El reporte detallado usa MAPEO activo, no los totales agregados por CME.
+var detailExportFields=[
+ {key:"code",label:"CME",header:"CME"},
+ {key:"description",label:"Descripción",header:"Descripcion"},
+ {key:"rack",label:"Rack",header:"Rack"},
+ {key:"position",label:"Posición",header:"Posicion"},
+ {key:"level",label:"Nivel",header:"Nivel"},
+ {key:"quantity",label:"Cantidad de piezas",header:"CantidadPiezas"},
+ {key:"date",label:"Fecha de captura",header:"FechaCaptura"},
+ {key:"time",label:"Hora de captura",header:"HoraCaptura"},
+ {key:"user",label:"Capturista",header:"Capturista"},
+ {key:"notes",label:"Observaciones",header:"Observaciones"},
+ {key:"id",label:"ID del registro",header:"ID"},
+ {key:"status",label:"Estado",header:"Estado"}
+];
+var detailExportDefaults=["code","description","rack","position","level","quantity","date","time","user","notes"];
+var detailExportStorage="oleolabRackDetailCsvColumnsV1",detailExportBusy=false;
+function detailSelection(){
+ return $("#inventoryDetailColumns input:checked").map(function(el){return el.value})
+}
+function savedDetailSelection(){
+ try{
+  var values=JSON.parse(localStorage.getItem(detailExportStorage)||"null");
+  if(Array.isArray(values)){
+   var valid=detailExportFields.filter(function(f){return values.indexOf(f.key)!==-1}).map(function(f){return f.key});
+   if(valid.length)return valid
+  }
+ }catch(_){}
+ return detailExportDefaults.slice()
+}
+function setDetailSelection(keys){
+ $("#inventoryDetailColumns input").forEach(function(el){el.checked=keys.indexOf(el.value)!==-1});
+ updateDetailSelection(false)
+}
+function updateDetailSelection(persist){
+ var selected=detailSelection();
+ $("#inventoryDetailCount").textContent=selected.length+" de "+detailExportFields.length+" columnas";
+ $("#inventoryDetailExport").disabled=detailExportBusy||!selected.length;
+ if(persist&&selected.length){try{localStorage.setItem(detailExportStorage,JSON.stringify(selected))}catch(_){}}
+}
+function openInventoryDetail(){
+ if(detailExportBusy)return;
+ var dialog=$("#inventoryDetailDialog");
+ $("#inventoryDetailColumns").innerHTML=detailExportFields.map(function(f){
+  return '<label><input type="checkbox" value="'+f.key+'"><span>'+f.label+'</span></label>'
+ }).join("");
+ setDetailSelection(savedDetailSelection());
+ $("#inventoryDetailStatus").textContent="";
+ if(!dialog.open)dialog.showModal()
+}
+function detailDateTime(raw){
+ var text=String(raw==null?"":raw).trim();
+ // GAS entrega Date en la zona horaria de Sheets: yyyy-MM-dd HH:mm.
+ // No convertir una hora local a UTC ni usar la hora de descarga.
+ var m=/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?)?$/.exec(text);
+ if(!m){
+  var legacy=/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::\d{2})?)?$/.exec(text);
+  if(legacy)m=[legacy[0],legacy[3],legacy[2],legacy[1],legacy[4],legacy[5]]
+ }
+ if(!m)return {date:"",time:""};
+ var y=Number(m[1]),month=Number(m[2]),day=Number(m[3]);
+ var check=new Date(Date.UTC(y,month-1,day));
+ if(check.getUTCFullYear()!==y||check.getUTCMonth()!==month-1||check.getUTCDate()!==day)return {date:"",time:""};
+ var pad=function(n){return String(n).padStart(2,"0")};
+ var time=m[4]!==undefined&&Number(m[4])<=23&&Number(m[5])<=59?pad(m[4])+":"+m[5]:"";
+ return {date:pad(m[3])+"/"+pad(m[2])+"/"+m[1],time:time}
+}
+function detailSafeText(value){
+ var s=String(value==null?"":value);
+ return /^[\s]*[=+@-]|^[\t\r\n]/.test(s)?"'"+s:s
+}
+function buildInventoryDetailCsv(records,keys){
+ var columns=detailExportFields.filter(function(f){return keys.indexOf(f.key)!==-1});
+ var rows=records.filter(function(r){return r&&r.code&&String(r.status||"ACTIVO").trim().toUpperCase()!=="ELIMINADO"}).slice().sort(function(a,b){
+  return String(a.rack||"").localeCompare(String(b.rack||""))||Number(a.position)-Number(b.position)||Number(a.level)-Number(b.level)||String(a.code||"").localeCompare(String(b.code||""))||String(a.date||"").localeCompare(String(b.date||""))
+ });
+ var lines=[columns.map(function(f){return csvCell(f.header)}).join(",")];
+ var missingDateTime=0;
+ rows.forEach(function(r){
+  var dt=detailDateTime(r.date);
+  if((keys.indexOf("date")!==-1&&!dt.date)||(keys.indexOf("time")!==-1&&!dt.time))missingDateTime++;
+  lines.push(columns.map(function(f){
+   var value=f.key==="date"?dt.date:f.key==="time"?dt.time:r[f.key];
+   return csvCell(typeof value==="number"?value:detailSafeText(value))
+  }).join(","))
+ });
+ return {csv:"\ufeff"+lines.join("\r\n"),count:rows.length,missingDateTime:missingDateTime}
+}
+async function downloadInventoryDetailCsv(event){
+ event.preventDefault();
+ if(detailExportBusy)return;
+ var keys=detailSelection(),status=$("#inventoryDetailStatus"),button=$("#inventoryDetailExport");
+ if(!keys.length){status.textContent="Selecciona al menos una columna.";return}
+ if(!navigator.onLine){status.textContent="Conéctate para descargar todas las capturas registradas en Sheets.";return}
+ detailExportBusy=true;button.textContent="Preparando…";updateDetailSelection(true);
+ status.textContent="Consultando todas las capturas activas…";
+ try{
+  var data=await api("records",{},25000);
+  if(!Array.isArray(data.records))throw new Error("La respuesta no contiene los registros de inventario.");
+  var report=buildInventoryDetailCsv(data.records,keys);
+  if(!report.count){status.textContent="No hay capturas activas para descargar.";return}
+  var blob=new Blob([report.csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a"),now=new Date(),pad=function(n){return String(n).padStart(2,"0")};
+  a.href=url;a.download="Inventario_Detallado_Oleolab_"+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"_"+pad(now.getHours())+pad(now.getMinutes())+".csv";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500);
+  $("#inventoryDetailDialog").close();
+  toast(report.count+" capturas descargadas"+(report.missingDateTime?" · "+report.missingDateTime+" sin fecha/hora completa":""));
+ }catch(e){status.textContent=e.message||"No se pudo descargar el inventario detallado."}
+ finally{detailExportBusy=false;button.textContent="Descargar CSV";updateDetailSelection(false)}
+}
+$("#downloadInventoryDetail").onclick=openInventoryDetail;
+$("#inventoryDetailForm").onsubmit=downloadInventoryDetailCsv;
+$("#inventoryDetailColumns").onchange=function(){updateDetailSelection(true)};
+$("#inventoryDetailAll").onclick=function(){setDetailSelection(detailExportFields.map(function(f){return f.key}));updateDetailSelection(true)};
+$("#inventoryDetailDefault").onclick=function(){setDetailSelection(detailExportDefaults);updateDetailSelection(true)};
+$("#inventoryDetailClose").onclick=$("#inventoryDetailCancel").onclick=function(){$("#inventoryDetailDialog").close()};
+
 function updateStatus(ok,text){var b=$("#status");b.textContent=text;b.className="badge "+(ok?"ok":"off")}
 function pendingStatusText(){
  var s=(state.pending||[]).length,d=(state.deletePending||[]).length,total=s+d;
